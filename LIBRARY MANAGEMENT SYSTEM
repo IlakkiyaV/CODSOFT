@@ -1,0 +1,132 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Book {
+    int id;
+    string title;
+    string author;
+    bool isIssued;
+    int daysIssued;  
+};
+
+Book library[100];
+int bookCount = 0;
+
+
+void addBook() {
+    cout << "Enter Book ID: ";
+    cin >> library[bookCount].id;
+    cin.ignore();
+
+    cout << "Enter Title: ";
+    getline(cin, library[bookCount].title);
+
+    cout << "Enter Author: ";
+    getline(cin, library[bookCount].author);
+
+    library[bookCount].isIssued = false;
+    library[bookCount].daysIssued = 0;
+
+    bookCount++;
+    cout << "Book added successfully!\n";
+}
+
+
+void displayBooks() {
+    for (int i = 0; i < bookCount; i++) {
+        cout << "\nID: " << library[i].id;
+        cout << "\nTitle: " << library[i].title;
+        cout << "\nAuthor: " << library[i].author;
+        cout << "\nStatus: " << (library[i].isIssued ? "Issued" : "Available") << "\n";
+    }
+}
+
+
+void searchBook() {
+    string keyword;
+    cin.ignore();
+    cout << "Enter title or author: ";
+    getline(cin, keyword);
+
+    for (int i = 0; i < bookCount; i++) {
+        if (library[i].title == keyword || library[i].author == keyword) {
+            cout << "\nFound Book:";
+            cout << "\nID: " << library[i].id;
+            cout << "\nTitle: " << library[i].title;
+            cout << "\nAuthor: " << library[i].author << "\n";
+        }
+    }
+}
+
+void issueBook() {
+    int id, days;
+    cout << "Enter Book ID to issue: ";
+    cin >> id;
+
+    for (int i = 0; i < bookCount; i++) {
+        if (library[i].id == id && !library[i].isIssued) {
+            library[i].isIssued = true;
+            cout << "Enter number of days issued: ";
+            cin >> days;
+            library[i].daysIssued = days;
+            cout << "Book issued successfully!\n";
+            return;
+        }
+    }
+    cout << "Book not available!\n";
+}
+
+
+void returnBook() {
+    int id;
+    cout << "Enter Book ID to return: ";
+    cin >> id;
+
+    for (int i = 0; i < bookCount; i++) {
+        if (library[i].id == id && library[i].isIssued) {
+            int fine = 0;
+
+            if (library[i].daysIssued > 7) {
+                fine = (library[i].daysIssued - 7) * 5; 
+            }
+
+            library[i].isIssued = false;
+            library[i].daysIssued = 0;
+
+            cout << "Book returned successfully!\n";
+            cout << "Fine: Rs." << fine << "\n";
+            return;
+        }
+    }
+    cout << "Invalid Book ID!\n";
+}
+
+int main() {
+    int choice;
+
+    do {
+        cout << "\n===== Library Management System =====\n";
+        cout << "1. Add Book\n";
+        cout << "2. Display Books\n";
+        cout << "3. Search Book\n";
+        cout << "4. Issue Book\n";
+        cout << "5. Return Book\n";
+        cout << "6. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: addBook(); break;
+            case 2: displayBooks(); break;
+            case 3: searchBook(); break;
+            case 4: issueBook(); break;
+            case 5: returnBook(); break;
+            case 6: cout << "Exiting...\n"; break;
+            default: cout << "Invalid choice!\n";
+        }
+
+    } while (choice != 6);
+
+    return 0;
+}
