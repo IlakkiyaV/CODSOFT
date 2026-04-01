@@ -1,0 +1,30 @@
+#include<iostream>
+using namespace std;
+int main(){
+    float num1,num2;
+    char op;
+    cout<<"Enter the number 1:";
+    cin>>num1;
+    cout<<"Enter thenumber 2:";
+    cin>>num2;
+    cout<<"Enter the operation(+,-,*,/):";
+    cin>>op;
+    if(op== '+'){
+        cout<<"The sum is "<<num1+num2;
+    }else if(op=='-'){
+        cout<<"The sub is "<<num1-num2;
+    }else if(op=='*'){
+        cout<<"The multi is "<<num1*num2;
+    }else if(op=='/'){
+        if(num2!=0){
+            cout<<"The div is "<<num1/num2;
+        }else{
+            cout<<"Error";
+        }
+    }else{
+        cout<<"The invalid symbol";
+    }
+    return 0;
+    
+}
+ 
